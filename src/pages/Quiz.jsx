@@ -52,11 +52,7 @@ export default function Quiz() {
   const isComplete = answeredCount === quizData.length && quizData.length > 0;
 
   useEffect(() => {
-    if (
-      quizState !== "results" ||
-      saveState !== "idle" ||
-      resultSaveStarted.current
-    ) {
+    if (quizState !== "results" || resultSaveStarted.current) {
       return undefined;
     }
 
@@ -98,7 +94,7 @@ export default function Quiz() {
     return () => {
       isMounted = false;
     };
-  }, [difficultyLevel, quizCategory, quizState, saveState, score, user]);
+  }, [difficultyLevel, quizCategory, quizState, score, user]);
 
   async function beginQuiz() {
     if (quizCategory === null || difficultyLevel === null) {
