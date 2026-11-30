@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { decode } from "html-entities";
 import { arrayUnion, doc, updateDoc } from "firebase/firestore";
 import { DownOutlined } from "@ant-design/icons";
-import { Dropdown } from "antd";
+import { Dropdown, message } from "antd";
 import { Link, useSearchParams } from "react-router-dom";
 import Avatar from "../assets/Avatar.jpg";
 import { getQuizData } from "../api/getQuizData";
@@ -165,6 +165,15 @@ export default function Quiz() {
     setQuizState("setup");
   }
 
+  async function handleLogout() {
+    try {
+      await logout();
+    } catch (error) {
+      console.error("Could not sign out:", error);
+      message.error("We couldn’t sign you out. Please try again.");
+    }
+  }
+
   const menuItems = [
     {
       key: "profile",
@@ -173,7 +182,7 @@ export default function Quiz() {
     {
       key: "logout",
       label: "Log out",
-      onClick: logout,
+      onClick: handleLogout,
     },
   ];
 

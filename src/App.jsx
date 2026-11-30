@@ -13,33 +13,28 @@ import { AuthProvider } from "./context/AuthContext";
 import QuizLayout from "./pages/QuizLayout";
 import ErrorElement from "./components/Error";
 import LoginPage from "./pages/LoginPage";
-import ProfilePage from "./pages/profilePage"
-function App() {
+import ProfilePage from "./pages/profilePage";
 
+function App() {
   const router = createBrowserRouter(
     createRoutesFromElements(
-      <Route path="/" element={<Layout />}>
+      <Route path="/" element={<Layout />} errorElement={<ErrorElement />}>
         <Route index element={<HomePage />} />
         <Route path="login" element={<LoginPage />} />
 
         <Route element={<QuizLayout />}>
           <Route path="quiz" element={<Quiz />} />
           <Route path="profilePage" element={<ProfilePage />} />
-          <Route path="*" element={<ErrorElement />} />
         </Route>
+        <Route path="*" element={<ErrorElement notFound />} />
       </Route>
     )
   );
 
-
-
   return (
     <AuthProvider>
       <ThemeProvider>
-        {/* {contextHolder} */}
-        <div>
-          <RouterProvider router={router} />
-        </div>
+        <RouterProvider router={router} />
       </ThemeProvider>
     </AuthProvider>
   );
