@@ -6,35 +6,41 @@ import {
   faWhatsapp,
 } from "@fortawesome/free-brands-svg-icons";
 
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/abdulkareemolumoh",
+    icon: faGithub,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/abdulkareemolumoh/",
+    icon: faLinkedin,
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.link/5pupln",
+    icon: faWhatsapp,
+  },
+];
+
 export default function Footer() {
   return (
-    <div>
-      <footer className="flex justify-between px-8 py-6 bg-black  border-t-[0.0125rem] border-blue-800  w-full">
-        <div className="flex justify-between items-center">
+    <footer className="site-footer">
+      <span>© {new Date().getFullYear()} Quizzical</span>
+      <div className="footer-social-links">
+        {socialLinks.map(({ label, href, icon }) => (
           <a
-            href="https://github.com/abdulkareemolumoh"
-            target="_"
-            className="px-4"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+            key={label}
           >
-            <FontAwesomeIcon icon={faGithub} size="xl" color="white" />
+            <FontAwesomeIcon icon={icon} aria-hidden="true" />
           </a>
-          <a
-            href="https://www.linkedin.com/in/abdulkareemolumoh/"
-            target="_"
-            className="px-4"
-          >
-            <FontAwesomeIcon icon={faLinkedin} size="xl" color="white" />
-          </a>
-          <a href="https://wa.link/5pupln" target="_" className="px-4">
-            <FontAwesomeIcon icon={faWhatsapp} size="xl" color="white" />
-          </a>
-        </div>
-
-        <div className="flex justify-around">
-          <h2 className="">🤖</h2>
-          <h2 className="text-red-500 text-lg mx-2">Copyright 2023</h2>
-        </div>
-      </footer>
-    </div>
+        ))}
+      </div>
+    </footer>
   );
 }

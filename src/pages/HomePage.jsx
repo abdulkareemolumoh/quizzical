@@ -1,115 +1,139 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Carousel } from "antd";
+import {
+  faBolt,
+  faBrain,
+  faCompass,
+  faTrophy,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import quizImage from "../assets/quiz.jpeg";
+import { categoryMap } from "../api/mockData";
+
+const features = [
+  {
+    icon: faCompass,
+    title: "Find your next topic",
+    description:
+      "Explore everything from history and mythology to science, sport, and geography.",
+  },
+  {
+    icon: faBrain,
+    title: "Make every round count",
+    description:
+      "Choose a difficulty that feels right and build your knowledge one question at a time.",
+  },
+  {
+    icon: faTrophy,
+    title: "See how you did",
+    description:
+      "Get your score as soon as you finish, then head back in and beat your best.",
+  },
+];
 
 export default function HomePage() {
-  return (
-    <div className="homepage py-4">
-      <h1 className="bg-[url('assets/quiz.jpeg')] text-yellow-500 hover:text-white bg-right-top p-32 rounded-lg font-extrabold text-4xl my-8">
-        Welcome to Quizzical: Your Ultimate Quiz Challenge!
-      </h1>
-      <h2 className="text-lg sm:text-3xl font-bold my-2">
-        Ready to Test Your Knowledge?
-      </h2>
-      <h3 className="font-semibold my-2">
-        Quizzical is your go-to destination for fun, challenging, and
-        educational quizzes that cover a wide range of topics. Whether you're a
-        trivia enthusiast, a history buff, a science nerd, or just looking for a
-        fun way to pass the time, we've got quizzes that will keep you
-        entertained and engaged.
-      </h3>
-      <h2 className="text-lg sm:text-3xl font-bold my-2">
-        Why Choose Quizzical?
-      </h2>
-      <Carousel autoplay>
-        <div>
-          <h3 className="bg-[url('assets/Diverse.jpeg')]  bg-top text-right text-2xl sm:text-4xl font-extrabold text-gray-800 p-16 sm:p-24 ">
-            Diverse Quiz Categories: Explore a variety of quiz categories, from
-            general knowledge and pop culture to sports, history, and more. We
-            have something for everyone!
-          </h3>
-        </div>
-        <div>
-          <h3 className=" bg-[url('assets/Challange.jpeg')]  bg-top text-right text-2xl sm:text-4xl font-extrabold text-black  p-16 sm:p-24">
-            Challenge Yourself: Test your knowledge and challenge yourself with
-            quizzes of varying difficulty levels. Are you a beginner or an
-            expert? Find quizzes that match your skill level.
-          </h3>
-        </div>
-        <div>
-          <h3 className=" bg-[url('assets/Compete.jpeg')]  bg-top text-right text-2xl sm:text-4xl font-extrabold text-black  p-16 sm:p-24">
-            Compete with Friends: Invite your friends to join you in friendly
-            competition. See who can score the highest on quizzes and claim
-            bragging rights.
-          </h3>
-        </div>
-        <div>
-          <h3 className=" bg-[url('assets/Learn.jpeg')]  bg-top text-right text-2xl sm:text-4xl font-extrabold text-black  p-16 sm:p-24">
-            Learn While Having Fun: Quizzical isn't just about fun; it's also an
-            opportunity to learn new facts, trivia, and interesting information.
-          </h3>
-        </div>
-        <div>
-          <h3 className=" bg-[url('assets/userFriendly.jpeg')]  bg-cover text-right text-2xl sm:text-4xl font-extrabold text-black  p-16 sm:p-24">
-            User-Friendly Interface: Our user-friendly interface makes it easy
-            to browse and select quizzes. You can start answering questions in
-            seconds.
-          </h3>
-        </div>
-      </Carousel>
+  const popularCategories = [9, 17, 20, 21, 22, 23];
 
-      <h2 className="text-lg sm:text-3xl font-bold my-4 sm:my-2">
-        Get Started Today!
-      </h2>
-      <h3 className="font-semibold my-2">
-        Ready to embark on your quiz journey? It's easy to get started:
-      </h3>
-      <ol className="font-semibold my-2 ">
-        <li>
-          <span className="font-extrabold">Browse Our Quizzes:</span> Explore
-          our extensive library of quizzes and pick the topics that interest you
-          the most.
-        </li>
-        <li>
-          <span className="font-extrabold">Answer Questions: D</span>ive into
-          the world of quizzes by answering questions, making choices, and
-          seeing how well you do.
-        </li>
-        <li>
-          <span className="font-extrabold">Create an Account: </span>Sign up for
-          a free Quizzical account to keep track of your progress, compete with
-          friends, and unlock special features.
-        </li>
-        <li>
-          <span className="font-extrabold">Share Your Results:</span> Share your
-          quiz results with friends on social media and challenge them to beat
-          your score.
-        </li>
-      </ol>
-      <h2 className="text-lg sm:text-3xl font-bold my-4 sm:my-2">
-        Join Our Quizzical Community
-      </h2>
-      <h3 className="font-semibold my-2">
-        Quizzical isn't just a quiz platform; it's a community of knowledge
-        seekers and quiz enthusiasts. Connect with fellow users, share your
-        favorite quizzes, and discover new ones together.
-      </h3>
-      <h2 className="text-lg sm:text-3xl font-bold my-4 sm:my-2">
-        Stay Tuned for Updates
-      </h2>
-      <h3 className="font-semibold my-2">
-        We're constantly adding new quizzes and features to enhance your
-        Quizzical experience. Be sure to follow us on social media and subscribe
-        to our newsletter to stay updated.
-        <br />
-        <br />
-        Ready to put your knowledge to the test? Let's get quizzical!
-      </h3>
-      <Link to="quiz" className="Explore-Button">
-        <button className="flex mx-auto mt-16 mb-4 px-4 py-2 bg-blue-500 hover:bg-blue-300 gap-5 rounded-lg">
-          Explore Quizzes
-        </button>
-      </Link>
+  return (
+    <div className="home-page">
+      <section className="hero-panel">
+        <div className="hero-copy">
+          <span className="eyebrow">
+            <FontAwesomeIcon icon={faBolt} aria-hidden="true" />
+            A little curiosity goes a long way
+          </span>
+          <h1>Good questions. Great brain days.</h1>
+          <p>
+            Take a quick break, pick a topic you love, and see what you know.
+            Your next five-question challenge is waiting.
+          </p>
+          <div className="hero-actions">
+            <Link to="/quiz" className="button button--primary">
+              Explore quizzes <span aria-hidden="true">→</span>
+            </Link>
+            <span className="hero-note">Five questions. Your pace.</span>
+          </div>
+          <div className="hero-proof" aria-label="Quiz details">
+            <span>12 topics</span>
+            <span>3 difficulty levels</span>
+            <span>Instant results</span>
+          </div>
+        </div>
+        <div className="hero-art">
+          <img
+            src={quizImage}
+            alt="A colorful illustration celebrating quiz time"
+          />
+          <div className="hero-sticker" aria-hidden="true">
+            <span>Ready?</span>
+            <strong>Let’s play!</strong>
+          </div>
+        </div>
+      </section>
+
+      <section className="category-section" aria-labelledby="topics-heading">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">Pick your starting point</span>
+            <h2 id="topics-heading">A topic for every kind of curious</h2>
+          </div>
+          <Link to="/quiz" className="text-link">
+            See all topics <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <div className="category-grid">
+          {popularCategories.map((category, index) => (
+            <Link
+              to={`/quiz?category=${category}`}
+              className={`category-card category-card--${index + 1}`}
+              key={category}
+            >
+              <span className="category-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span>{categoryMap[category]}</span>
+              <span className="category-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="feature-section" aria-labelledby="feature-heading">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">Small rounds, big satisfaction</span>
+            <h2 id="feature-heading">Your new favorite five minutes</h2>
+          </div>
+          <p className="section-intro">
+            No long setup. Just choose a subject, find your level, and jump
+            straight into the fun.
+          </p>
+        </div>
+        <div className="feature-grid">
+          {features.map((feature) => (
+            <article className="feature-card" key={feature.title}>
+              <span className="feature-icon">
+                <FontAwesomeIcon icon={feature.icon} aria-hidden="true" />
+              </span>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="closing-panel">
+        <div>
+          <span className="eyebrow">Curiosity looks good on you</span>
+          <h2>Got five minutes?</h2>
+          <p>Make them a little more interesting.</p>
+        </div>
+        <Link to="/quiz" className="button button--light">
+          Start a quiz <span aria-hidden="true">→</span>
+        </Link>
+      </section>
     </div>
   );
 }
